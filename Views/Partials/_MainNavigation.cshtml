@@ -1,0 +1,14 @@
+﻿@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage
+@{
+    var home = Model.Root();
+    var menuItems = home.Children.Where(x => x.IsVisible());
+}
+<nav>
+    <ul>
+        <li><a href="@home.Url()">Home</a></li>
+        @foreach (var item in menuItems)
+        {
+            <li><a href="@item.Url()">@item.Name()</a></li>
+        }
+    </ul>
+</nav>
