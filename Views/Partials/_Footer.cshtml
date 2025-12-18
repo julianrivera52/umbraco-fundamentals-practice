@@ -1,0 +1,18 @@
+﻿@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage
+
+@{
+    var site = Umbraco.ContentAtRoot().FirstOrDefault();
+}
+
+<footer class="site-footer">
+    <div class="footer-content">
+        <p>&copy; @DateTime.Now.Year - @site?.Name</p>
+
+        <nav class="footer-nav">
+            <a href="/">Home</a>
+            <a href="/services">Services</a>
+            <a href="/news">News</a>
+            <a href="/contact">Contact</a>
+        </nav>
+    </div>
+</footer>
