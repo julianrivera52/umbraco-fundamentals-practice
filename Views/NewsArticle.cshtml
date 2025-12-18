@@ -1,0 +1,12 @@
+﻿@using Umbraco.Cms.Web.Common.PublishedModels;
+@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<ContentModels.NewsArticle>
+@using ContentModels = Umbraco.Cms.Web.Common.PublishedModels;
+@{
+	Layout = "Master.cshtml";
+}
+
+
+<h1>@Model.Value("title")</h1>
+<small>@Model.PublishedDate.ToString("dd MMM yyyy")</small>
+
+<div>@Model.Value("bodyText")</div>

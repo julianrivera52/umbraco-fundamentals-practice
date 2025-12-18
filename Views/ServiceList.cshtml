@@ -1,0 +1,17 @@
+﻿@using Umbraco.Cms.Web.Common.PublishedModels;
+@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<ContentModels.ServiceList>
+@using ContentModels = Umbraco.Cms.Web.Common.PublishedModels;
+@{
+    Layout = "Master.cshtml";
+}
+
+<h1>@Model.Name</h1>
+
+<ul>
+    @foreach (var service in Model.Children)
+    {
+        <li>
+            <a href="@service.Url()">@service.Name</a>
+        </li>
+    }
+</ul>
