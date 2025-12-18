@@ -8,10 +8,11 @@
 <h1>@Model.Name</h1>
 
 <ul>
-    @foreach (var service in Model.Children)
+    @foreach (var service in Model.ChildrenOfType("service").Where(x => x.IsVisible()))
     {
         <li>
-            <a href="@service.Url()">@service.Name</a>
+            <a href="@service.Url()">@service.Value("serviceName")</a>
+            <p>@service.Value("shortDescription")</p>
         </li>
     }
 </ul>

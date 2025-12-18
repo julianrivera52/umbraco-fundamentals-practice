@@ -7,8 +7,7 @@
 
 
 <h1>News</h1>
-
-@foreach (var article in Model.Children.OrderByDescending(x => x.Value<DateTime>("publishedDate")))
+@foreach (var article in Model.ChildrenOfType("newsArticle").Where(x => x.IsVisible()).OrderByDescending(x => x.Value<DateTime>("publishedDate")))
 {
     <article>
         <h2>
