@@ -1,0 +1,17 @@
+﻿@using Umbraco.Cms.Web.Common.PublishedModels;
+@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<ContentModels.Service>
+@using ContentModels = Umbraco.Cms.Web.Common.PublishedModels;
+@{
+	Layout = null;
+}
+
+
+<h1>@Model.Value("serviceName")</h1>
+<p>@Model.Value("shortDescription")</p>
+
+<div>@Model.Value("bodyText")</div>
+
+@if (Model.Value("price") != null)
+{
+    <strong>Price: @Model.Value("price")</strong>
+}
