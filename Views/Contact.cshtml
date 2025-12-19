@@ -1,0 +1,52 @@
+﻿@using Umbraco.Cms.Web.Common.PublishedModels;
+@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<ContentModels.Contact>
+@using ContentModels = Umbraco.Cms.Web.Common.PublishedModels;
+@using umbraco_fundamentals_practice.Controllers
+@{
+	Layout = "Master.cshtml";
+}
+
+
+<h1>@Model.Value("pageTitle")</h1>
+<div>@Model.Value("bodyText")</div>
+
+@if (TempData["ContactSuccess"] is true)
+{
+    <div class="alert alert-success">
+        Thank you! Your message has been sent.
+    </div>
+}
+
+@if (!ViewData.ModelState.IsValid)
+{
+    <div class="alert alert-danger">
+        <ul>
+            @foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+            {
+                <li>@error.ErrorMessage</li>
+            }
+        </ul>
+    </div>
+}
+
+@using (Html.BeginUmbracoForm<ContactSurfaceController>(nameof(ContactSurfaceController.Submit)))
+{
+    <div>
+        <label for="Name">Name</label>
+        <input type="text" name="Name" />
+    </div>
+
+    <div>
+        <label for="Email">Email</label>
+        <input type="email" name="Email" />
+    </div>
+
+    <div>
+        <label for="Message">Message</label>
+        <textarea name="Message"></textarea>
+    </div>
+
+    <br />
+    <input type="submit" value="Submit" />
+
+}
